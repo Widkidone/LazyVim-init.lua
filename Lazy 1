@@ -1,0 +1,26 @@
+-- init.lua
+
+-- General Neovim settings
+vim.o.number = true           -- Show line numbers
+vim.o.relativenumber = true   -- Relative line numbers
+vim.o.tabstop = 4             -- Number of spaces for a tab
+vim.o.shiftwidth = 4          -- Number of spaces for indentation
+vim.o.expandtab = true        -- Use spaces instead of tabs
+vim.o.smartindent = true      -- Smart indentation
+vim.o.autoindent = true       -- Auto indentation
+
+-- Enable line wrapping
+vim.o.wrap = true
+
+-- Set the leader key to space
+vim.g.mapleader = " "
+
+-- Ensure Neovim starts with an empty undo history
+vim.o.undodir = vim.fn.stdpath('config') .. '/undo'
+vim.o.undofile = true
+
+-- Plugin manager settings (LazyVim setup)
+require('lazyvim.plugins')
+
+-- LSP and other language servers setup
+require('lazyvim.lsp')
